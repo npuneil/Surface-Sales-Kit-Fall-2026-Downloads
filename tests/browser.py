@@ -65,11 +65,16 @@ def main():
             return
         page = browser.new_page()
         page.on("pageerror", lambda e: print("Page error:", str(e).split("?")[0][:220], flush=True))
-        page.on("requestfailed", lambda r: print("Failed request:", r.method, urlsplit(r.url).hostname, r.failure, flush=True))
+        page.on("requestfailed", lambda r: print("Failed request:", r.method, urlsplit(r.url).hostname,
+                                                Path(urlsplit(r.url).path).name[:70], r.failure, flush=True))
         page.goto(url)
-        page.click("#start")
-        page.wait_for_function("""() => !document.querySelector('#run').disabled ||
-            document.querySelector('#status').dataset.error === 'true'""", timeout=900_000)
+        for attempt in range(2):
+            page.click("#start")
+            page.wait_for_function("""() => !document.querySelector('#run').disabled ||
+                document.querySelector('#status').dataset.error === 'true'""", timeout=900_000)
+            if page.is_enabled("#run") or "retry the download" not in page.inner_text("#status") or attempt:
+                break
+            print("Retrying an interrupted download through the page.", flush=True)
         assert page.is_enabled("#run"), page.inner_text("#status")
         print(page.inner_text("#status"), flush=True)
         browser.set_offline(True)
@@ -85,6 +90,8 @@ def main():
                     break
             metrics = page.inner_text("#metrics")
             print(f"{scenario}: {state} {metrics}", flush=True)
+            if not state.startswith("Draft complete"):
+                print("Fictional sample draft:", ascii(page.inner_text("#output")[:1400]), flush=True)
             results.append(state.startswith("Draft complete") and "WebGPU" in metrics and bool(page.inner_text("#output")))
         assert all(results), f"Only {sum(results)}/{len(results)} offline GPU samples passed."
 

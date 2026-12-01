@@ -43,10 +43,13 @@ byId("start").addEventListener("click", async () => {
       status("status", report.text);
       if (Number.isFinite(report.progress) && report.progress > 0) byId("progress").value = report.progress;
     });
-    status("status", `Ready: Phi-4 mini on WebGPU (${live.adapter}). Choose a demo below.`);
+    status("status", `Ready: ${live.model} on WebGPU (${live.adapter}). Choose a demo below.`);
     controls("ready");
   } catch (error) {
-    status("status", "Not ready: " + loadError(error), true);
+    const detail = loadError(error);
+    const retry = /failed to fetch|networkerror|network error|connection/i.test(detail) ?
+      " Stay online and select Start local AI to retry the download. Edge can reuse the files it already cached." : "";
+    status("status", "Not ready: " + detail + retry, true);
     controls("idle");
   }
 });
@@ -87,7 +90,7 @@ byId("run").addEventListener("click", async () => {
     byId("output").textContent = text;
     const seconds = ms => (ms / 1000).toFixed(1) + " s";
     const count = usage?.completion_tokens;
-    byId("metrics").textContent = `Phi-4 mini | WebGPU (${live.adapter}) | First words: ${seconds(first - start)} | Total: ${seconds(performance.now() - start)}` +
+    byId("metrics").textContent = `${live.model} | WebGPU (${live.adapter}) | First words: ${seconds(first - start)} | Total: ${seconds(performance.now() - start)}` +
       (Number.isInteger(count) ? ` | ${count} output tokens` : "");
     if (missing.length) status("run-status", "Review needed. Draft missed: " + missing.join(", ") + ".", true);
     else if (finish === "length") status("run-status", "Review needed. The draft reached its length limit.", true);
