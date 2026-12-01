@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval' 'sha256-xMJfKezM1EzQHjePXVgzN+6tIvtp/RomJRvLvlhS+mA='; style-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://raw.githubusercontent.com https://huggingface.co https://*.huggingface.co https://*.hf.co; img-src 'self' data:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Surface Sales Kit | Browser GPU edition</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"web-llm":"https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js"},"integrity":{"https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js":"sha384-Ref84b4rj3w459Bs/OGwaU2/d/XWiolN9Bp7MM/4sEPtBCVvkEGEHGmJ5NbiNj/A"}}</script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header><span class="overline">Surface Hybrid Intelligence &nbsp;/&nbsp; Fall 2026</span>
+    <h1>Sales Kit <span>Browser GPU edition</span></h1>
+    <p>Draft a meeting recap or try eight industry workflows on this device. No installer, sign-in or CUDA runtime is needed.</p>
+  </header>
+  <main>
+    <noscript>This app needs JavaScript and a browser with hardware WebGPU support.</noscript>
+    <section aria-labelledby="prepare-heading">
+      <h2 id="prepare-heading">1. Start local AI</h2>
+      <p>Open in an up-to-date Microsoft Edge and plug in your Surface. The first start downloads a separate, roughly <strong>2.2 GB</strong> browser model. It does not change or reuse the desktop kit's model files. Keep this tab open; Edge can reuse its cached files on later visits.</p>
+      <button id="start" type="button" disabled>Start local AI</button>
+      <p id="status" role="status">Opening the kit...</p>
+      <progress id="progress" max="1" hidden aria-label="Model startup"></progress>
+    </section>
+    <section aria-labelledby="demo-heading">
+      <h2 id="demo-heading">2. Run a demo</h2>
+      <label for="scenario">Demo</label><select id="scenario" disabled></select>
+      <p id="description"></p>
+      <label for="input" id="input-label">Fictional notes</label>
+      <textarea id="input" rows="8" maxlength="6000" disabled></textarea>
+      <p class="hint">Use fictional notes only. The model generates the draft in this tab; the app does not send your notes to a cloud AI service.</p>
+      <div class="actions">
+        <button id="run" type="button" disabled>Run on this device</button>
+        <button id="stop" type="button" class="secondary" disabled>Stop</button>
+        <button id="sample" type="button" class="secondary" disabled>Restore sample</button>
+      </div>
+      <p id="run-status" role="status"></p>
+      <h3>Draft for review</h3>
+      <pre id="output" aria-label="Generated draft"></pre>
+      <p id="metrics" class="hint"></p>
+    </section>
+  </main>
+  <footer>Uses Phi-4 mini through WebLLM and your browser's WebGPU graphics API. It does not test CUDA readiness, use the NPU or include the desktop coding demo. A person should review every draft.</footer>
+</body>
+</html>

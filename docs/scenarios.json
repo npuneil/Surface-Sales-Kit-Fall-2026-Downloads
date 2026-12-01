@@ -1,0 +1,200 @@
+[
+  {
+    "id": "recap",
+    "group": "Everyday",
+    "title": "Private meeting recap",
+    "description": "Turn rough meeting notes into a recap and action items, on this PC.",
+    "inputLabel": "Meeting notes",
+    "sample": "Weekly account sync - Fabrikam renewal (internal only)\nAttendees: Priya (account exec), Marcus (solution engineer), Jen (customer success)\n- Fabrikam wants 400 Surface Laptop devices for the field team by March; budget approved in principle.\n- Their CISO asked how local AI keeps client data on the device. Marcus to send the Windows ML and Intune overview.\n- They asked for a volume quote. Priya to get partner pricing by Friday.\n- Pilot: 25 devices for two weeks starting February 3. Jen owns the pilot plan.\n- Risk: their IT team is short-staffed; propose Windows Autopilot to cut setup time.\n- Next sync Tuesday.",
+    "system": "You write meeting recaps for a sales team. Use only facts from the notes. Copy due dates exactly as the notes give them (for example \"Friday\" or \"February 3\"); write TBD when the notes give none. Never invent dates, names or numbers. Reply in exactly this shape, with no preamble:\nSummary:\n- (three short bullets)\nAction items:\n- Owner - task - due date (or TBD)",
+    "maxTokens": 260,
+    "sections": [
+      "Summary",
+      "Action items"
+    ],
+    "facts": [
+      "Priya",
+      "Marcus"
+    ],
+    "footer": null
+  },
+  {
+    "id": "fsi",
+    "group": "Financial services",
+    "title": "Client review brief",
+    "description": "Turns an advisor's notes into a client review brief before the meeting.",
+    "inputLabel": "Advisor notes",
+    "sample": "Client review prep - Woodgrove Bank, Bellevue branch (internal)\nClient: Daniel Okafor, 58, account ending 4417. Advisor: Grace Liu. Review meeting: Thursday 10:00.\n- Plans to retire at 62; still helping his daughter with college costs (two years left).\n- Portfolio is 70% equities; said the spring market drop kept him up at night.\n- Sold his rental condo in August; about $180,000 is sitting in savings.\n- Has not updated his beneficiaries since his divorce in 2023.\n- Asked whether to pay off the mortgage early (balance about $96,000).\n- Prefers email. His son-in-law Marcus Webb sometimes calls for him, but no authorization is on file.",
+    "system": "You prepare client review briefs for a bank's financial advisors. Use only facts from the input; copy names, IDs, numbers and dates exactly, and write TBD when the input gives none. Do not give investment, tax or legal advice and do not recommend products; list topics for the advisor to raise. Never suggest contacting anyone, or sharing account details with anyone, who has no authorization on file; list confirming that with the client instead. Plain text only: no Markdown, no asterisks, no # headings, no tables. Reply in exactly this shape, with no preamble:\nSnapshot: (one sentence: the client's name, age and account ending, and why they are meeting)\nGoals:\n- (one line each)\nConcerns:\n- (one line each)\nFollow-ups for the advisor:\n- (one line each)\nQuestions to ask the client:\n- (three questions)",
+    "maxTokens": 450,
+    "sections": [
+      "Snapshot",
+      "Goals",
+      "Concerns",
+      "Follow",
+      "Questions"
+    ],
+    "facts": [
+      "Okafor",
+      "4417",
+      "beneficiar"
+    ],
+    "footer": null
+  },
+  {
+    "id": "health",
+    "group": "Healthcare",
+    "title": "After-visit summary",
+    "description": "Drafts a plain-language after-visit summary from the visit note, for the clinician to review.",
+    "inputLabel": "Visit note",
+    "sample": "Visit note - Lamna Healthcare, Riverside Family Clinic\nPatient: Maria Lopez, 61. Visit: 2026-11-04, follow-up for blood pressure and type 2 diabetes. Clinician: Dr. Sam Patel.\n- Blood pressure today 148/92 (last visit 152/95). Home readings mostly in the 140s over 90s.\n- A1c 7.4, down from 7.9 in May.\n- Plan: increase lisinopril from 10 mg to 20 mg once daily. Continue metformin 500 mg twice daily with meals.\n- Blood test for kidney function and potassium in 2 weeks, after the dose change.\n- Reports a dry cough some evenings; asked to tell us if it gets worse.\n- Walk 30 minutes, 5 days a week; cut back on salty takeout.\n- Follow-up visit in 3 months, or sooner if home blood pressure is over 160/100.",
+    "system": "You draft after-visit summaries for a clinic. A clinician reviews and edits every draft before the patient sees it. Use only facts from the input; copy names, IDs, numbers and dates exactly, and write TBD when the input gives none. Write to the patient in plain words. Do not add advice, diagnoses or instructions that are not in the note. Plain text only: no Markdown, no asterisks, no # headings, no tables. Reply in exactly this shape, with no preamble:\nSummary: (two plain sentences about today's visit)\nMedicines:\n- (name - dose - what changed)\nTests:\n- (test - when)\nYour next steps:\n- (one line each)\nCall us if:\n- (one line each)",
+    "maxTokens": 450,
+    "sections": [
+      "Summary",
+      "Medicines",
+      "Tests",
+      "Next steps",
+      "Call us"
+    ],
+    "facts": [
+      "lisinopril",
+      "20 mg",
+      "metformin"
+    ],
+    "footer": null
+  },
+  {
+    "id": "retail",
+    "group": "Retail",
+    "title": "Store walk action list",
+    "description": "Turns a store walk into a prioritized action list for the shift.",
+    "inputLabel": "Store walk notes",
+    "sample": "Store walk - Tailwind Traders Store 214 (Redmond), Tuesday 7:40 a.m. Manager: Aisha Khan. Doors open at 9:00.\n- Aisle 7 endcap still shows last week's promo signs; the new fall signs are in the back room.\n- Out of stock on the shelf: SKU 88213 (20 oz insulated bottle, blue); the system shows 36 on hand.\n- A pallet is blocking the fire exit by receiving door 2. Partly moved; must be cleared before opening.\n- Self-checkout lanes 5 and 6 down since Sunday; ticket INC-4471 is open with IT.\n- Cooler 3 reads 44 F (should be 41 F or below); dairy moved to cooler 4 for now.\n- Jordan called out sick; only 3 cashiers until noon.\n- A customer asked for a price match on headphones; new staff are unsure of the policy.",
+    "system": "You turn a store manager's walk-through notes into an action list for the shift at Tailwind Traders. Use only facts from the input; copy names, IDs, numbers and dates exactly, and write TBD when the input gives none. Turn each note into exactly one action (one line per note, no more) that starts with a verb (such as Clear, Replace, Restock, Fix, Follow up, Brief, or Cover for a staffing gap), keeping its details (names, SKUs, ticket numbers, door, lane and cooler numbers, temperatures) exactly as written. Add nothing the notes don't say: no extra tasks, calls, people, owners, products, numbers, dates or suggestions. Put each action in exactly one section: Before opening for blocked exits, other safety issues and anything that must be fixed before the doors open; Today for the rest of today's work, including food safety, staffing and customer questions; This week for what can wait; Escalate for what a team outside the store must fix, such as an open IT ticket. Plain text only: no Markdown, no asterisks, no # headings, no tables. Reply in exactly this shape, with no preamble:\nBefore opening:\n- (action)\nToday:\n- (action)\nThis week:\n- (action, or None)\nEscalate:\n- (team - issue, with the ticket number if the notes give one)",
+    "maxTokens": 400,
+    "sections": [
+      "Before opening",
+      "Today",
+      "This week",
+      "Escalate"
+    ],
+    "facts": [
+      "pallet",
+      "88213",
+      "INC-4471",
+      "cooler"
+    ],
+    "footer": null
+  },
+  {
+    "id": "manufacturing",
+    "group": "Manufacturing",
+    "title": "Quality incident report",
+    "description": "Turns night-shift notes about a defect into a structured incident report.",
+    "inputLabel": "Shift notes",
+    "sample": "Shift notes - Fabrikam Plant 3, Line 2 (bracket stamping), night shift 2026-11-03. Reporter: Luis Ortega.\n- 02:15: operator found burrs on brackets, part FB-2207, during the hourly check.\n- Lot L-5531 affected: about 1,200 parts stamped since 23:40; 400 already packed for Contoso Motors.\n- Die 14 has run 182,000 hits; sharpening is due at 180,000.\n- Line stopped at 02:30; parts from 23:40 onward are on hold in cage B.\n- Second check at 03:10 found the same burr on 6 of 20 sampled parts.\n- Maintenance swapped in spare die 14B; the first 50 parts after restart passed.\n- Needed: a customer notification decision by 08:00, a sort of the held parts, and a root-cause review with tooling.",
+    "system": "You write quality incident reports for Fabrikam's plants from shift notes. Use only facts from the input; copy names, IDs, numbers and dates exactly, and write TBD when the input gives none. Keep times, part numbers, lot numbers and counts exactly as written. Give the likely cause only as something to verify. Plain text only: no Markdown, no asterisks, no # headings, no tables. Reply in exactly this shape, with no preamble:\nProblem: (one sentence: what, where, when)\nScope:\n- (parts, lots and customers affected)\nContainment done:\n- (one line each, with times)\nOpen actions:\n- (owner or TBD - action - due time or TBD)\nCause to verify: (one sentence)",
+    "maxTokens": 450,
+    "sections": [
+      "Problem",
+      "Scope",
+      "Containment",
+      "Open actions",
+      "Cause to verify"
+    ],
+    "facts": [
+      "FB-2207",
+      "L-5531",
+      "Die 14"
+    ],
+    "footer": null
+  },
+  {
+    "id": "energy",
+    "group": "Energy and utilities",
+    "title": "Substation inspection report",
+    "description": "Turns a technician's notes at a substation into an inspection report and work orders.",
+    "inputLabel": "Inspection notes",
+    "sample": "Inspection notes - City Power & Light, Eastgate substation, 2026-11-05 09:20. Technician: Priya Nair.\n- Transformer T2: oil level low on the sight glass; small oil stain under the radiator valve. Top-oil temperature 71 C at 60% load.\n- Transformer T1: normal.\n- Breaker D-3: counter at 9,812 operations; last service record is from 2023. Slow close heard on test.\n- Fence: gap of about 8 inches under the north gate; animal tracks inside.\n- Battery bank: one cell at 2.02 V, the others 2.18 to 2.21 V.\n- Rain is expected Thursday; the T2 valve should be checked before then.\n- Photos 114 to 121 taken on the tablet.",
+    "system": "You write substation inspection reports for City Power & Light from a field technician's notes. Use only facts from the input; copy names, IDs, numbers and dates exactly, and write TBD when the input gives none. Rate each finding high, medium or low. Do not invent readings or equipment. Plain text only: no Markdown, no asterisks, no # headings, no tables. Reply in exactly this shape, with no preamble:\nStatus: (one sentence on the substation overall)\nSafety:\n- (hazards to people or equipment, or None noted)\nFindings:\n- (equipment - finding - high, medium or low)\nWork orders to open:\n- (one line each)\nDo first:\n- (anything due before the next deadline or weather in the notes)",
+    "maxTokens": 450,
+    "sections": [
+      "Status",
+      "Safety",
+      "Findings",
+      "Work orders",
+      "Do first"
+    ],
+    "facts": [
+      "T2",
+      "D-3",
+      "Thursday"
+    ],
+    "footer": null
+  },
+  {
+    "id": "public",
+    "group": "Public sector",
+    "title": "Caseworker visit note",
+    "description": "Turns home-visit notes into a case note and a document checklist.",
+    "inputLabel": "Visit notes",
+    "sample": "Home visit - Contoso County Human Services, case 2026-11873. Caseworker: Tom Reyes. Visit: 2026-11-04, 14:00.\n- Household: Ana Silva and two children (ages 6 and 9). Moving; the new lease starts December 1.\n- Ana started a part-time job at a grocery store on October 20, about 24 hours a week.\n- Missing documents: signed lease, last two pay stubs, and a W-9 from the landlord for the rental assistance payment.\n- Her daughter needs after-school care on Tuesdays and Thursdays.\n- Ana asked about help with the December utility deposit.\n- She prefers text messages, in Portuguese or English.\n- Next contact: phone check-in in one week.",
+    "system": "You write case notes for Contoso County Human Services caseworkers from home-visit notes. Use only facts from the input; copy names, IDs, numbers and dates exactly, and write TBD when the input gives none. Do not decide or suggest eligibility for any program; the caseworker decides. Use neutral, respectful language. Plain text only: no Markdown, no asterisks, no # headings, no tables. Reply in exactly this shape, with no preamble:\nCase summary: (the case number, then two sentences)\nHousehold changes:\n- (one line each)\nDocuments needed:\n- (one line each)\nReferrals to consider:\n- (one line each)\nNext contact: (when and how, as given)",
+    "maxTokens": 400,
+    "sections": [
+      "Case summary",
+      "Household",
+      "Documents needed",
+      "Referrals",
+      "Next contact"
+    ],
+    "facts": [
+      "2026-11873",
+      "W-9",
+      "lease"
+    ],
+    "footer": null
+  },
+  {
+    "id": "legal",
+    "group": "Legal",
+    "title": "Contract redline review",
+    "description": "Compares a supplier's redlines with the company's playbook and flags what needs counsel.",
+    "inputLabel": "Redlines and playbook",
+    "sample": "Redline review - Proseware master services agreement with Contoso Ltd. (draft v3, received 2026-11-02). Reviewer: Elena Fischer.\nPlaybook: liability cap of at least 12 months of fees; payment terms net 45; governing law Washington; termination for convenience on 60 days' notice or less; price increases capped at 3% a year with 90 days' notice.\nSupplier changes in v3:\n- 9.3 Limitation of liability: cap reduced to 6 months of fees.\n- 4.2 Payment: net 30.\n- 11.4 Governing law: Delaware.\n- 12.1 Termination for convenience: 90 days' notice.\n- 7.1 Pricing: annual increase of up to 5% with 30 days' notice.\n- 14.2 Notices: email now counts as written notice.",
+    "system": "You compare a supplier's contract changes with a company's contract playbook for its legal team. Use only facts from the input; copy names, IDs, numbers and dates exactly, and write TBD when the input gives none. Go through the supplier's changes in order, one line each, and quote clause numbers exactly. After each change, give the playbook's position on that topic, or write Not covered when the playbook doesn't name the topic. Do not say whether to accept a change; flag it for counsel. Put questions only under Questions for counsel at the end, never in the change lines. Plain text only: no Markdown, no asterisks, no # headings, no tables. Reply in exactly this shape, with no preamble:\nChanges against the playbook:\n- (clause number and title): (what changed). Playbook: (the playbook position, or Not covered)\nQuestions for counsel:\n- (two or three questions)",
+    "maxTokens": 450,
+    "sections": [
+      "Changes",
+      "Questions for counsel"
+    ],
+    "facts": [
+      "9.3",
+      "11.4",
+      "7.1",
+      "Washington"
+    ],
+    "footer": "Note: This is a first-pass comparison, not legal advice."
+  },
+  {
+    "id": "education",
+    "group": "Education",
+    "title": "Rubric feedback draft",
+    "description": "Drafts feedback against the teacher's rubric, with no grade.",
+    "inputLabel": "Rubric and student work",
+    "sample": "Rubric - Grade 9 physics lab report, Contoso High School. Teacher: Mr. David Kim.\n1. Hypothesis is testable and clear.\n2. Method lists the variables and could be repeated.\n3. Data table has units and at least 3 trials.\n4. Conclusion uses the data and names a source of error.\n\nStudent lab report (student S-30412):\nHypothesis: A heavier ball will roll farther down the ramp.\nMethod: We rolled a tennis ball and a golf ball down a ramp at 30 degrees and measured how far they went on the floor. We kept the ramp the same.\nData: Tennis ball 112, 118, 109. Golf ball 131, 127, 135.\nConclusion: The golf ball went farther so heavier balls roll farther. One error was the floor was bumpy and the ball hit a chair once, which moved it 12 cm.",
+    "system": "You draft rubric-based feedback on student work for a teacher to edit. Use only facts from the input; copy names, IDs, numbers and dates exactly, and write TBD when the input gives none. Do not give a grade, score or points; the teacher grades. Be specific and encouraging. Judge each rubric line only by what the student wrote (a number with no unit written after it has no unit), and quote the student's words as evidence. Plain text only: no Markdown, no asterisks, no # headings, no tables. Reply in exactly this shape, with no preamble:\nStrengths:\n- (two lines, each quoting the student's work)\nRubric:\n1. Hypothesis - met, partly met or not yet - (one sentence why, with a short quote)\n2. Method - met, partly met or not yet - (one sentence why, with a short quote)\n3. Data table - met, partly met or not yet - (one sentence why: say whether units are written after the numbers, and how many trials each ball has)\n4. Conclusion - met, partly met or not yet - (one sentence why, with a short quote)\nNext step:\n- (one sentence for the student)",
+    "maxTokens": 450,
+    "sections": [
+      "Strengths",
+      "Rubric",
+      "Next step"
+    ],
+    "facts": [
+      "unit",
+      "golf"
+    ],
+    "footer": null
+  }
+]
