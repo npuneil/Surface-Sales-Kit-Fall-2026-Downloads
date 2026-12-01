@@ -16,6 +16,8 @@ The compiler and full toolkit are not embedded or mirrored here. NVIDIA delivers
 
 **If Windows blocks installers or the Foundry provider returns HTTP 403:** [open the browser edition in Microsoft Edge](https://npuneil.github.io/Surface-Sales-Kit-Fall-2026-Downloads/). Select **Start local AI**, wait for the roughly **2.2 GB** model download and writing check, then choose a demo and select **Run on this device**. This option needs hardware WebGPU, not administrator rights, CUDA or a GitHub account. It uses Phi-4 mini, or Phi-3.5 mini for smaller graphics buffer limits. Keep the loaded tab open to run the recap and industry workflows offline. It does not install the compiler or certify the native GPU setup. Use fictional notes and review drafts before sharing.
 
+The recap and all eight browser workflows generated drafts with networking disabled in a loaded Edge tab on a Snapdragon Surface using Phi-3.5 mini. The sample checks look for expected headings and details, not factual accuracy.
+
 The first run needs internet and several GB of download/storage capacity. Once setup reports READY, drafting and all eight industry workflows use the shared GPU model offline. Code generation and the NPU demo remain disabled on this 24 GB configuration. This is an online setup executable, not a preloaded offline model archive or a guarantee of zero telemetry attempts.
 
 The installer and app are unsigned and may trigger SmartScreen. This build session did not hardware-validate the installer on a 24 GB Ultra; setup checks real GPU model placement and live workflows on the destination before reporting READY.

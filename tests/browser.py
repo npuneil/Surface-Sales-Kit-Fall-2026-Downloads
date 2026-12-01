@@ -84,8 +84,17 @@ def main():
             page.select_option("#scenario", scenario)
             for attempt in range(2):
                 page.click("#run")
-                page.wait_for_function("() => !document.querySelector('#run').disabled", timeout=300_000)
+                page.wait_for_function("""() => !document.querySelector('#run').disabled ||
+                    (!document.querySelector('#start').disabled && document.querySelector('#status').dataset.error === 'true')""",
+                    timeout=300_000)
                 state = page.inner_text("#run-status")
+                if page.is_disabled("#run") and not attempt:
+                    print(f"{scenario}: Edge released the model; using the visible recovery button offline.", flush=True)
+                    page.click("#start")
+                    page.wait_for_function("""() => !document.querySelector('#run').disabled ||
+                        document.querySelector('#status').dataset.error === 'true'""", timeout=180_000)
+                    assert page.is_enabled("#run"), page.inner_text("#status")
+                    continue
                 if state.startswith("Draft complete") or not state.startswith("Review needed"):
                     break
             metrics = page.inner_text("#metrics")

@@ -71,8 +71,14 @@ byId("run").addEventListener("click", async () => {
   const start = performance.now();
   let first = null, text = "", usage, finish;
   try {
+    await live.engine.resetChat();
+    const layout = row.system.slice(row.system.indexOf("\n") + 1);
+    const heading = layout.split(":", 1)[0] + ":";
+    const prompt = `Source notes:\n${input}\n\nWrite the requested ${row.title} using only these notes. ` +
+      `Begin your answer with "${heading}" and fill in every section below, including the first. ` +
+      `Keep names, owners, numbers and dates exactly as given. Use the actual facts in place of parentheses.\n\n${layout}`;
     const stream = await live.engine.chat.completions.create({
-      messages: [{ role: "system", content: row.system }, { role: "user", content: input }],
+      messages: [{ role: "system", content: row.system }, { role: "user", content: prompt }],
       stream: true, stream_options: { include_usage: true }, max_tokens: row.maxTokens, temperature: 0,
     });
     for await (const chunk of stream) {
@@ -97,7 +103,11 @@ byId("run").addEventListener("click", async () => {
     else status("run-status", "Draft complete. Review against the notes before using it.");
   } catch (error) {
     status("run-status", "Draft failed: " + loadError(error), true);
-  } finally { controls("ready"); }
+    if (/device.{0,12}lost|already been disposed|model not loaded/i.test(`${error?.name} ${error?.message}`)) {
+      live = undefined;
+      status("status", "Edge released the graphics model. Close other GPU-heavy apps, then select Start local AI to load it again.", true);
+    }
+  } finally { controls(live ? "ready" : "idle"); }
 });
 
 try {

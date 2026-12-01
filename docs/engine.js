@@ -32,9 +32,10 @@ export async function startLocalAI(onProgress) {
     onProgress({ text: `Checking that ${spec.name} can actually write on this graphics adapter...` });
     const probe = await engine.chat.completions.create({
       messages: [{ role: "user", content: "Reply with just the word BLUE and nothing else." }],
-      max_tokens: 12, temperature: 0,
+      max_tokens: 12, temperature: 0, stop: ["\n\n"],
     });
-    if (!/^\s*BLUE[.!]?\s*$/i.test(probe.choices[0]?.message?.content ?? ""))
+    const firstLine = (probe.choices[0]?.message?.content ?? "").trim().split(/\r?\n/, 1)[0].trim();
+    if (!/^BLUE[.!]?$/i.test(firstLine))
       throw new Error("The downloaded model did not pass a short writing check on this graphics adapter. Live demos are not ready.");
     await engine.resetChat();
     return { engine, model: spec.name, adapter: adapter.info?.vendor || "hardware graphics adapter" };
